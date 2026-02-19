@@ -1,0 +1,67 @@
+.user-card {
+    display: flex;
+    gap: 30px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+
+.user-info table.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-info table.admin-table th {
+    text-align: left;
+    width: 150px;
+    color: #555;
+    font-weight: 600;
+    padding: 12px 10px;
+}
+
+.user-info table.admin-table td {
+    padding: 12px 10px;
+    color: #333;
+}
+
+.user-info table.admin-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.user-info table.admin-table tr:hover {
+    background-color: #f0f9f5;
+}
+.btn-secondary {
+    background-color: #95a5a6; /* muted gray */
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: inline-block;
+    text-decoration: none;
+}
+
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.btn-secondary:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.btn-secondary:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(149, 165, 166, 0.5);
+}

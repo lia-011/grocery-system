@@ -25,6 +25,7 @@ class CategoriesTableTest extends TestCase
      */
     protected array $fixtures = [
         'app.Categories',
+        'app.Products',
     ];
 
     /**

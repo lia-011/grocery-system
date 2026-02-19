@@ -22,7 +22,37 @@ class UsersController extends AppController
         parent::initialize();
         $this->loadComponent('Flash');
     }
-    
+
+public function beforeFilter(\Cake\Event\EventInterface $event)
+{
+    parent::beforeFilter($event);
+
+    $action = $this->request->getParam('action');
+
+    // Auth pages layout
+    if (in_array($action, ['login', 'register'])) {
+        $this->viewBuilder()->setLayout('auth');
+    }
+
+    // Admin pages layout
+    if (in_array($action, ['index', 'view', 'edit', 'delete'])) {
+        $this->viewBuilder()->setLayout('admin');
+
+        // Optional: restrict to admin only
+        $auth = $this->request->getSession()->read('Auth');
+
+        if (!$auth || $auth['role'] != 1) {
+    return $this->redirect([
+        'prefix' => false,
+        'controller' => 'Shop',
+        'action' => 'index'
+    ]);
+}
+
+    }
+}
+
+
 public function register()
 {
     $this->viewBuilder()->setLayout('auth');
@@ -50,8 +80,10 @@ $this->set(compact('user'));
      */
 public function login()
 {
-     $this->viewBuilder()->setLayout('auth');
+    $this->viewBuilder()->setLayout('auth');
+
     if ($this->request->is('post')) {
+
         $username = $this->request->getData('username');
         $password = $this->request->getData('password');
 
@@ -59,48 +91,52 @@ public function login()
             ->where(['username' => $username])
             ->first();
 
-       if ($user && password_verify($password, $user->password)) {
-    // Save user to session
-    $this->request->getSession()->write('Auth', [
-        'user_id' => $user->user_id,
-        'username' => $user->username,
-        'role' => $user->role
-    ]);
+        // ❌ Username not found
+        if (!$user) {
+            $this->Flash->error('Username not found.');
+            return;
+        }
 
-    // Redirect based on role
-    if ($user->role === 1) {
-        return $this->redirect(['controller' => 'Admin', 'action' => 'dashboard']);
-    }
+        // ❌ Wrong password
+        if (!password_verify($password, $user->password)) {
+            $this->Flash->error('Incorrect password.');
+            return;
+        }
 
-    return $this->redirect(['controller' => 'Shop', 'action' => 'index']);
-       }
+        // ✅ Login success
+        $this->request->getSession()->write('Auth', [
+            'user_id' => $user->user_id,
+            'username' => $user->username,
+            'role' => $user->role
+        ]);
+
+        if ($user->role == 1) {
+            return $this->redirect('/admin');
+        }
+
+        return $this->redirect('/shop');
     }
 }
 
-    /**
-     * Logout method
-     */
-    public function logout()
-    {
-        $result = $this->Authentication->getResult();
-        if ($result->isValid()) {
-            $this->Authentication->logout();
-        }
-        return $this->redirect('/');
-    }
+// src/Controller/UsersController.php
 
-    /**
-     * Admin: list all users
-     */
-    public function index()
-    {
-        // Only admin can access
-        $this->Authorization->authorize($this->Users->newEmptyEntity());
+public function logout()
+{
+    // Destroy session completely
+    $session = $this->getRequest()->getSession();
+    $session->destroy();
 
-        $query = $this->Users->find();
-        $users = $this->paginate($query);
-        $this->set(compact('users'));
-    }
+    // Redirect to the home page
+    return $this->redirect('/');
+}
+
+  public function index()
+{
+    $users = $this->Users->find()
+        ->order(['Users.created_at' => 'DESC']);
+
+    $this->set(compact('users'));
+}
 
     /**
      * Admin: view single user

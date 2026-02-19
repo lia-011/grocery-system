@@ -10,21 +10,27 @@ body {
     background: #f0f2f5; 
     height: 100vh;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
+    padding-left: 545px; 
     align-items: center;
-    background-image: url('/grocery-market-system/img/back.jpg');
+    background-image: url('/grocery-market-system/img/bg.jpeg');
+    background-size: cover;     
+    background-position: center; 
+    background-repeat: no-repeat;
+    
 }
 
 .login-container {
-    background: #fff;
     padding: 40px 50px;
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     width: 500px;
     max-width: 90%;
     text-align: center;
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);        
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.5); 
+           
 }
 
 .login-container h1 {
@@ -133,17 +139,17 @@ body {
     }
 }
 
-
 .register-container {
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
-    padding: 40px 50px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.5);      
+    padding: 40px 70px;
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     width: 500px;
     max-width: 90%;
     text-align: center;
-    margin: 80px auto;
+
 }
 
 .register-container h1 {

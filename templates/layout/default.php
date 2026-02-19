@@ -26,11 +26,14 @@ $siteTitle = 'Grocery Market System';
             </a>
         </div>
         <div class="nav-right">
-        <?= $this->Html->link('Home', '/') ?>
-        <?= $this->Html->link('About Us', '/pages/about') ?>
-        <?= $this->Html->link('Contact', '/pages/contact') ?>
-        <?= $this->Html->css('admin') ?>
-        <?= $this->Html->link('Register', ['controller' => 'Users', 'action' => 'Register'], ['class' => 'nav-link']) ?>
+            <?= $this->Html->link('Shop', ['controller' => 'Shop', 'action' => 'index']) ?>
+            <?= $this->Html->link('About Us', '/pages/about') ?>
+           <?= $this->Html->link('My Orders', [
+    'controller' => 'Orders',
+    'action' => 'myOrders'
+]) ?>
+<?= $this->Html->link('Logout', ['controller' => 'Users', 'action' => 'logout']) ?>
+
         </div>
          </nav>
 
@@ -41,6 +44,7 @@ $siteTitle = 'Grocery Market System';
     <footer style="text-align:center; padding:20px; background:#f1f1f1; margin-top:50px;">
         <p>© 2025 Grocery Market System. All rights reserved.</p>
     </footer>
+
 </body>
 </html>
 

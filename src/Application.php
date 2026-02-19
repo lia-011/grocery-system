@@ -63,6 +63,7 @@ class Application extends BaseApplication
     public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
     {
         $middlewareQueue
+
             // Catch any exceptions in the lower layers,
             // and make an error page/response
             ->add(new ErrorHandlerMiddleware(Configure::read('Error'), $this))
@@ -91,6 +92,8 @@ class Application extends BaseApplication
 
         return $middlewareQueue;
     }
+
+    
 
     /**
      * Register application container services.

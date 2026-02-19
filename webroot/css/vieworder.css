@@ -1,0 +1,104 @@
+.admin-content {
+    padding: 30px;
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+.admin-content h1 {
+    margin-bottom: 25px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+.admin-content .card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+    transition: all 0.3s ease;
+}
+
+.admin-content .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.07);
+}
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.info-table th {
+    text-align: left;
+    width: 200px;
+    padding: 12px 0;
+    color: #666;
+    font-weight: 600;
+}
+
+.info-table td {
+    padding: 12px 0;
+    color: #2c3e50;
+}
+
+.info-table tr:not(:last-child) {
+    border-bottom: 1px solid #f1f1f1;
+}
+.info-table select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-right: 8px;
+}
+
+.info-table .btn-primary {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.admin-table thead {
+    background: #f8f9fa;
+}
+
+.admin-table th {
+    padding: 14px;
+    font-weight: 600;
+    color: #eae8e8;
+}
+
+.admin-table td {
+    padding: 14px;
+    color: #333;
+}
+
+.admin-table tbody tr {
+    border-bottom: 1px solid #f0f0f0;
+    transition: 0.2s;
+}
+
+.admin-table tbody tr:hover {
+    background-color: #f9fbfd;
+}
+
+.btn-secondary {
+    background-color: #95a5a6;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+    transform: translateX(-3px);
+}

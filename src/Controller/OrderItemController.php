@@ -9,7 +9,30 @@ namespace App\Controller;
  * @property \App\Model\Table\OrderItemTable $OrderItem
  */
 class OrderItemController extends AppController
+
+{}
+class OrdersTable extends Table
 {
+    public function initialize(array $config): void
+    {
+        parent::initialize($config);
+
+        $this->setTable('orders');
+        $this->setPrimaryKey('order_id');
+
+        // Associations
+        $this->belongsTo('Users', [
+            'foreignKey' => 'user_id',
+            'joinType' => 'INNER',
+        ]);
+
+        $this->hasMany('OrderItems', [
+            'foreignKey' => 'order_id',
+            'dependent' => true, // optional: deletes items if order deleted
+            'cascadeCallbacks' => true
+        ]);
+    }
+
     /**
      * Index method
      *

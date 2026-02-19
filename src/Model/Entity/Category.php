@@ -11,6 +11,9 @@ use Cake\ORM\Entity;
  * @property int $category_id
  * @property string $category_name
  * @property string $description
+ * @property string|null $image
+ *
+ * @property \App\Model\Entity\Product[] $products
  */
 class Category extends Entity
 {
@@ -26,5 +29,7 @@ class Category extends Entity
     protected array $_accessible = [
         'category_name' => true,
         'description' => true,
+        'image' => true,
+        'products' => true,
     ];
 }

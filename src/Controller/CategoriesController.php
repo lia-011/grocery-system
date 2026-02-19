@@ -3,96 +3,87 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-/**
- * Categories Controller
- *
- * @property \App\Model\Table\CategoriesTable $Categories
- */
 class CategoriesController extends AppController
 {
-    /**
-     * Index method
-     *
-     * @return \Cake\Http\Response|null|void Renders view
-     */
+    public function beforeFilter(\Cake\Event\EventInterface $event)
+    {
+        parent::beforeFilter($event);
+        $this->viewBuilder()->setLayout('admin');
+    }
+
     public function index()
     {
-        $query = $this->Categories->find();
-        $categories = $this->paginate($query);
-
+        $categories = $this->paginate($this->Categories);
         $this->set(compact('categories'));
     }
 
-    /**
-     * View method
-     *
-     * @param string|null $id Category id.
-     * @return \Cake\Http\Response|null|void Renders view
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
-     */
-    public function view($id = null)
-    {
-        $category = $this->Categories->get($id, contain: []);
-        $this->set(compact('category'));
-    }
-
-    /**
-     * Add method
-     *
-     * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
-     */
     public function add()
     {
         $category = $this->Categories->newEmptyEntity();
-        if ($this->request->is('post')) {
-            $category = $this->Categories->patchEntity($category, $this->request->getData());
-            if ($this->Categories->save($category)) {
-                $this->Flash->success(__('The category has been saved.'));
 
+        if ($this->request->is('post')) {
+            $data = $this->request->getData();
+
+            // Image upload
+            if (!empty($data['image']) && $data['image']->getError() === 0) {
+                $filename = time() . '_' . $data['image']->getClientFilename();
+                $data['image']->moveTo(WWW_ROOT . 'img/categories/' . $filename);
+                $data['image'] = $filename;
+            } else {
+                unset($data['image']);
+            }
+
+            $category = $this->Categories->patchEntity($category, $data);
+
+            if ($this->Categories->save($category)) {
+                $this->Flash->success('Category added successfully.');
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The category could not be saved. Please, try again.'));
+
+            $this->Flash->error('Failed to add category.');
         }
+
         $this->set(compact('category'));
     }
 
-    /**
-     * Edit method
-     *
-     * @param string|null $id Category id.
-     * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
-     */
     public function edit($id = null)
     {
-        $category = $this->Categories->get($id, contain: []);
-        if ($this->request->is(['patch', 'post', 'put'])) {
-            $category = $this->Categories->patchEntity($category, $this->request->getData());
-            if ($this->Categories->save($category)) {
-                $this->Flash->success(__('The category has been saved.'));
+        $category = $this->Categories->get($id);
 
+        if ($this->request->is(['patch', 'post', 'put'])) {
+            $data = $this->request->getData();
+
+            // Image upload
+            if (!empty($data['image']) && $data['image']->getError() === 0) {
+                $filename = time() . '_' . $data['image']->getClientFilename();
+                $data['image']->moveTo(WWW_ROOT . 'img/categories/' . $filename);
+                $data['image'] = $filename;
+            } else {
+                unset($data['image']);
+            }
+
+            $category = $this->Categories->patchEntity($category, $data);
+
+            if ($this->Categories->save($category)) {
+                $this->Flash->success('Category updated.');
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The category could not be saved. Please, try again.'));
+
+            $this->Flash->error('Category could not be updated.');
         }
+
         $this->set(compact('category'));
     }
 
-    /**
-     * Delete method
-     *
-     * @param string|null $id Category id.
-     * @return \Cake\Http\Response|null Redirects to index.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
-     */
     public function delete($id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
         $category = $this->Categories->get($id);
+
         if ($this->Categories->delete($category)) {
-            $this->Flash->success(__('The category has been deleted.'));
+            $this->Flash->success('Category deleted.');
         } else {
-            $this->Flash->error(__('The category could not be deleted. Please, try again.'));
+            $this->Flash->error('Category could not be deleted.');
         }
 
         return $this->redirect(['action' => 'index']);
