@@ -8,7 +8,7 @@
     <?= $this->Html->image('products/' . $product->image) ?>
 
     <h4><?= h($product->product_name) ?></h4>
-    <p>RM<?= h($product->price) ?></p>
+    <p>RM<?= h($product->price) ?></p> 
 
     <button class="add-to-cart-btn">
         Add to Cart

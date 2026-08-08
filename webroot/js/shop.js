@@ -51,7 +51,6 @@ document.addEventListener("DOMContentLoaded", function () {
             isDragging = false;
             cart.style.transition = "all 0.2s ease";
 
-            // Save position
             localStorage.setItem("cartPosition", JSON.stringify({
                 left: cart.style.left,
                 top: cart.style.top
@@ -59,7 +58,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Restore position on page load
     const savedPosition = JSON.parse(localStorage.getItem("cartPosition"));
     if (savedPosition) {
         cart.style.left = savedPosition.left;

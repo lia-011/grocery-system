@@ -5,9 +5,8 @@
     <!-- Greeting -->
   <div class="greeting-card">
     <div>
-        Hi, <?= h($auth['username']) ?> 👋
+        Hi, <?= h($auth['username']) ?>
     </div>
-    <div class="emoji">🌟</div>
 </div>
 
     <h2 class="page-title">My Orders</h2>

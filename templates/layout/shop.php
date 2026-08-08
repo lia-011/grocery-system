@@ -44,7 +44,6 @@ $user = $this->request->getAttribute('identity');
            placeholder="Search products..."
            autocomplete="off">
 
-    <!-- Advanced filter panel -->
     <div id="nav-search-panel" class="nav-search-panel">
         <input type="number" name="min_price" placeholder="Min price">
         <input type="number" name="max_price" placeholder="Max price">

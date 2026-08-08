@@ -42,7 +42,7 @@ $siteTitle = 'Grocery Market System';
     </main>
 
     <footer style="text-align:center; padding:20px; background:#f1f1f1; margin-top:50px;">
-        <p>© 2025 Grocery Market System. All rights reserved.</p>
+        <p>© 2025 Grocery Market System | Simplifying Grocery Shopping & Management.</p>
     </footer>
 
 </body>

@@ -23,7 +23,7 @@ $this->assign('title', 'Welcome');
     <div class="hero-left">
         <h1>WELCOME TO Farmé</h1>
         <p>
-             Discover fresh products, great deals, and an easy shopping experience —
+             Bringing fresh groceries, great deals, and smart store management together —
                 all in one place.
         </p>
 
