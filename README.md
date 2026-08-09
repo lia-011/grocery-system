@@ -6,7 +6,7 @@
 
 ### Web-Based Grocery E-Commerce & Store Management Platform
 
-A complete university portfolio project built with **CakePHP 5.2, PHP, MySQL, JavaScript, HTML, and CSS** to support online grocery shopping, customer order management, administrative operations, and business dashboard analytics.
+This project is built with **CakePHP 5.2, PHP, MySQL, JavaScript, HTML, and CSS** to support online grocery shopping, customer order management, administrative operations, and business dashboard analytics.
 
 ![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)
 ![CakePHP](https://img.shields.io/badge/CakePHP-5.2-D33C43?logo=cakephp&logoColor=white)
